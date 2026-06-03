@@ -2,8 +2,9 @@
 # MONITOR CONFIGURATION
 # ═══════════════════════════════════════════════════════════════════════════
 
-# 32:9 ultrawide monitor setup - adjust model/resolution as needed
-monitor = DP-3,5120x1440@120,auto,1
+{{ if eq .chezmoi.hostname "parsifal" -}}
+# Desktop: 32:9 ultrawide
+monitor = DP-1,5120x1440@120,auto,1
 
 # Alternative: Split the ultrawide virtually for gaming
 # Left zone: 3440x1440 (main gaming area)
@@ -12,5 +13,10 @@ monitor = DP-3,5120x1440@120,auto,1
 # monitor = ,3440x1440@120,0x0,1
 # monitor = ,1680x1440@120,3440x0,1
 
+{{ else if eq .chezmoi.hostname "lohengrin" -}}
+# Laptop: 16:9 FHD
+monitor = eDP-1,1920x1200@60,auto,1
+
+{{ end -}}
 # Fallback for any unspecified monitors
 monitor = ,preferred,auto,1

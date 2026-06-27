@@ -4,7 +4,10 @@
 
 {{ if eq .chezmoi.hostname "parsifal" -}}
 # Desktop: 32:9 ultrawide
-monitor = DP-1,5120x1440@120,auto,1
+# Note: 5120x1440@100 fits DisplayPort 1.4 bandwidth without DSC, so the link
+# trains reliably at boot. @120 needs DSC, which is racy on NVIDIA and caused
+# intermittent black-screen boot failures.
+monitor = DP-1,5120x1440@100,auto,1
 
 # Alternative: Split the ultrawide virtually for gaming
 # Left zone: 3440x1440 (main gaming area)

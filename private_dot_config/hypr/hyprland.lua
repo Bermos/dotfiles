@@ -3,7 +3,7 @@
 -- LCARS Enterprise-E Inspired Theme
 --
 -- Migrated from the old hyprland.conf + sourced .conf files on 2026-11-06.
--- Originals are in ./legacy-conf-backup-20261106/
+-- Originals are in the dotfiles git history (before commit 8035cbb).
 -- API reference: /usr/share/hypr/stubs/hl.meta.lua and https://wiki.hypr.land
 -- ═══════════════════════════════════════════════════════════════════════════
 

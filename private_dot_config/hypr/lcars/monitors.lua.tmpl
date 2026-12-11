@@ -1,0 +1,35 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- MONITOR CONFIGURATION (chezmoi template: differs per host)
+-- ═══════════════════════════════════════════════════════════════════════════
+
+{{ if eq .chezmoi.hostname "parsifal" -}}
+-- Desktop: 32:9 ultrawide
+hl.monitor({ output = "DP-1", mode = "5120x1440@120", position = "auto", scale = 1 })
+
+-- Alternative: Split the ultrawide virtually for gaming
+-- Left zone: 3440x1440 (main gaming area)
+-- Right zone: 1680x1440 (for Discord, browser, etc.)
+-- Uncomment to use:
+-- hl.monitor({ output = "", mode = "3440x1440@120", position = "0x0",    scale = 1 })
+-- hl.monitor({ output = "", mode = "1680x1440@120", position = "3440x0", scale = 1 })
+
+-- VRR (variable refresh rate): 2 = fullscreen only on the desktop.
+-- Always-on VRR (1) + NVIDIA explicit sync can wedge clients (e.g. Firefox)
+-- after resume from suspend, so the desktop only enables it for fullscreen apps.
+-- The laptop has no such problem and runs 1 (always on). Both values are known
+-- to work on their respective machine, so don't unify them.
+hl.config({ misc = { vrr = 2 } })
+
+{{ else if eq .chezmoi.hostname "lohengrin" -}}
+-- Laptop: 16:9 FHD
+hl.monitor({ output = "eDP-1", mode = "1920x1200@60", position = "auto", scale = 1 })
+
+-- VRR (variable refresh rate): 1 = always on. Works fine on the laptop.
+-- The desktop (NVIDIA) uses 2 (fullscreen only) because always-on VRR there can
+-- wedge clients after resume from suspend. Both values are known to work on
+-- their respective machine, so don't unify them.
+hl.config({ misc = { vrr = 1 } })
+
+{{ end -}}
+-- Fallback for any unspecified monitors
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })

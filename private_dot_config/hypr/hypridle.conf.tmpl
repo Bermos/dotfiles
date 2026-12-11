@@ -1,4 +1,9 @@
+# Hyprland 0.57+ (Lua config): `hyprctl dispatch` takes a Lua expression, the
+# old `dpms on|off` form errors out. `;` (not `&&`) so a failing dpms call can
+# never stop the lock or the following command from happening.
 general {
+{{- if eq .chezmoi.hostname "lohengrin" }}
+    # Laptop only (lid close -> suspend with a visible internal panel).
     # --immediate-render/--no-fade-in: don't wait on the screencopy grab or fade
     # from the desktop - both leave the desktop visible while "locked".
     lock_cmd = pidof hyprlock || hyprlock --immediate-render --no-fade-in
@@ -8,9 +13,6 @@ general {
     # lock surface out - without this the panel keeps showing the last desktop
     # frame on resume until hyprlock repaints (~2-3s of visible desktop).
     # With DPMS off, resume has to modeset and composite a fresh frame instead.
-    # Hyprland 0.57+ (Lua config): `hyprctl dispatch` takes a Lua expression, the
-    # old `dpms off` form errors out. `;` (not `&&`) so a failing dpms call can
-    # never again stop the lock from happening.
     before_sleep_cmd = hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'; loginctl lock-session
     after_sleep_cmd = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'  # to avoid having to press a key twice to turn on the display.
 
@@ -18,6 +20,11 @@ general {
     # This is what "auto" resolves to here anyway; pinning it means the guarantee
     # can't silently degrade if the commands above are ever reworded.
     inhibit_sleep = 3
+{{- else }}
+    lock_cmd = pidof hyprlock || hyprlock       # avoid starting multiple hyprlock instances.
+    before_sleep_cmd = loginctl lock-session    # lock before suspend.
+    after_sleep_cmd = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'  # to avoid having to press a key twice to turn on the display.
+{{- end }}
 }
 
 listener {

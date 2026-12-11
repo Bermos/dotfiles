@@ -32,6 +32,9 @@ local env = {
     XDG_CURRENT_DESKTOP = "Hyprland",
     XDG_SESSION_TYPE    = "wayland",
     XDG_SESSION_DESKTOP = "Hyprland",
+
+    -- Point ssh at the systemd user ssh-agent socket (openssh package)
+    SSH_AUTH_SOCK = (os.getenv("XDG_RUNTIME_DIR") or "/run/user/1000") .. "/ssh-agent.socket",
 }
 for k, v in pairs(env) do
     hl.env(k, v)

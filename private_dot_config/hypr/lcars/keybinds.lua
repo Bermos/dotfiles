@@ -32,7 +32,10 @@ bind(mod .. " + F",         dsp.window.fullscreen({ mode = "fullscreen" }))
 bind(mod .. " + SHIFT + F", dsp.window.fullscreen({ mode = "maximized" }))
 
 -- ───────────────────────────────────────────────────────────────────────────
--- FOCUS / MOVE / RESIZE (vim keys like i3, plus arrow keys)
+-- FOCUS / MOVE / RESIZE
+--   focus:        arrow keys only (vim keys are free: SUPER+J = togglesplit,
+--                 SUPER+L = lock screen)
+--   move, resize: vim keys (like i3) and arrow keys
 -- ───────────────────────────────────────────────────────────────────────────
 
 local directions = {
@@ -43,13 +46,9 @@ local directions = {
 }
 
 for _, d in ipairs(directions) do
+    bind(mod .. " + " .. d.arrow, dsp.focus({ direction = d.dir }))
+
     for _, key in ipairs({ d.vim, d.arrow }) do
-        -- NOTE: SUPER+J is also togglesplit above. Both fire (same as the old
-        -- .conf). Remove one of them if that's not what you want.
-        -- SUPER+L is the lock screen (see POWER MANAGEMENT); focus right = SUPER+right.
-        if key ~= "L" then
-            bind(mod .. " + " .. key, dsp.focus({ direction = d.dir }))
-        end
         bind(mod .. " + SHIFT + " .. key, dsp.window.move({ direction = d.dir }))
         bind(mod .. " + CTRL + " .. key,  dsp.window.resize({ x = d.dx, y = d.dy, relative = true }))
     end

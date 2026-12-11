@@ -10,6 +10,9 @@ hl.config({
         kb_options = "",
         kb_rules   = "",
 
+        -- Turn Num Lock on whenever a keyboard is (re)detected, e.g. after resume
+        numlock_by_default = true,
+
         follow_mouse                = 1,
         mouse_refocus               = true,
         float_switch_override_focus = 1,

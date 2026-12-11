@@ -1,0 +1,4 @@
+{{ if ne .chezmoi.hostname "lohengrin" }}
+# Fingerprint reader: laptop only
+.config/hypr/scripts/fprint_status.sh
+{{ end }}

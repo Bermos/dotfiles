@@ -106,8 +106,8 @@ label {
     halign = center
     valign = center
 }
-
-# Fingerprint status
+{{ if eq .chezmoi.hostname "lohengrin" }}
+# Fingerprint status (laptop only; the desktop has no fingerprint reader)
 label {
     monitor =
     text = cmd[update:2000] ~/.config/hypr/scripts/fprint_status.sh
@@ -121,3 +121,4 @@ label {
     shadow_size = 4
     shadow_color = rgba(0, 0, 0, 0.5)
 }
+{{ end -}}

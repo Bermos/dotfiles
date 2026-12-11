@@ -8,13 +8,41 @@ local function rule(spec) hl.window_rule(spec) end
 -- FLOATING WINDOWS
 -- ───────────────────────────────────────────────────────────────────────────
 
--- Picture-in-Picture
-rule({ match = { title = "^(Picture-in-Picture)$" },
-       float = true, size = { 800, 450 }, pin = true, opacity = "0.95" })
+-- Picture-in-Picture (Firefox)
+rule({
+    name  = "pip",
+    match = {
+        class         = "^(firefox)$",
+        title         = "^(Picture-in-Picture)$",
+        initial_class = "^(firefox)$",
+        initial_title = "^(Picture-in-Picture)$",
+    },
+    float   = true,
+    size    = "800 450",
+    pin     = true,
+    opacity = 0.95,
+})
 
--- Firefox PiP specifically
-rule({ match = { title = "^(Picture-in-Picture|Firefox)$" },
-       float = true, size = { 800, 450 }, pin = true })
+-- Firefox sets the PiP title after the window opens, so the rule above can miss
+-- it. Re-apply float/size/pin whenever the window opens or its title changes.
+local function float_firefox_pip(window)
+    if window == nil or window.class ~= "firefox" or window.title ~= "Picture-in-Picture" then
+        return
+    end
+
+    if not window.floating then
+        hl.dispatch(hl.dsp.window.float({ action = "set", value = true, window = window }))
+    end
+
+    hl.dispatch(hl.dsp.window.resize({ x = 800, y = 450, exact = true, window = window }))
+
+    if not window.pinned then
+        hl.dispatch(hl.dsp.window.pin({ window = window }))
+    end
+end
+
+hl.on("window.open", float_firefox_pip)
+hl.on("window.title", float_firefox_pip)
 
 -- Common dialogs
 for _, class in ipairs({ "pavucontrol", "blueman-manager", "nm-connection-editor" }) do
@@ -78,3 +106,42 @@ hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true, ignore_alp
 
 -- Firefox: fullscreen internally, but don't tell the client
 rule({ match = { class = "^(firefox)$" }, fullscreen_state = "0 2", sync_fullscreen = false })
+
+-- World of Warcraft: same fake-fullscreen behaviour
+rule({ match = { class = "^(World of Warcraft)$" }, sync_fullscreen = false })
+
+-- Steam/Wine game windows (required for Battle.net and WoW under Wine)
+rule({
+    name           = "steam-app-rules",
+    match          = { class = "steam_app_default" },
+    float          = true,
+    immediate      = true,
+    fullscreen     = true,
+    suppress_event = "fullscreen",
+})
+
+-- Kerbal Space Program (windowed, tiled beside the ksp-api dashboard)
+rule({
+    name    = "ksp",
+    match   = { class = "^(KSP\\.x86_64)$" },
+    tile    = true,
+    opacity = "1.0",
+    workspace = "4",
+})
+
+-- Suppress maximize requests (recommended default)
+rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+
+-- Fix XWayland drag issues
+rule({
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+    no_focus = true,
+})

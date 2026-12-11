@@ -7,6 +7,10 @@
 local lcars_gradient = { colors = { "rgba(4a9effee)", "rgba(5ad8e6ee)" }, angle = 45 }
 
 hl.config({
+    debug = {
+        vfr = true, -- variable frame rate: skip redraws when nothing changed
+    },
+
     general = {
         gaps_in     = 6,
         gaps_out    = 12,
@@ -78,12 +82,12 @@ hl.config({
         -- LCARS aesthetic preferences
         background_color = "rgb(0f1117)",
 
-        -- VRR (variable refresh rate)
-        vrr = 1,
+        -- VRR (variable refresh rate) is set per host in monitors.lua.tmpl
 
         -- Mouse settings
-        mouse_move_enables_dpms = true,
-        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms    = true,
+        key_press_enables_dpms     = true,
+        mouse_move_focuses_monitor = true,
 
         -- Focus behavior
         focus_on_activate            = true,
